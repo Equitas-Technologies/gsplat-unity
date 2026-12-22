@@ -123,8 +123,11 @@ namespace Gsplat
             m_kernelCopyUint4 = -1;
             m_kernelCopyUint2 = -1;
 
-            var mergeShader = globalMaterial ? globalMaterial.MergeShader : null;
-            var copyShader = globalMaterial ? globalMaterial.CopyBufferShader : null;
+            // Without compute (no GPU, as in a -nographics run) every kernel looks missing. Leave global sorting
+            // off without reporting the shaders as wrong.
+            var computeSupported = GsplatUtils.ComputeAvailable;
+            var mergeShader = globalMaterial && computeSupported ? globalMaterial.MergeShader : null;
+            var copyShader = globalMaterial && computeSupported ? globalMaterial.CopyBufferShader : null;
 
             if (mergeShader)
             {

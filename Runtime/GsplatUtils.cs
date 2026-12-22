@@ -9,6 +9,21 @@ namespace Gsplat
 {
     public static class GsplatUtils
     {
+        /// <summary>
+        /// Whether compute shaders can run. A -nographics run uses the Null graphics device, which has no kernels
+        /// even though SystemInfo.supportsComputeShaders still reports true.
+        /// </summary>
+        public static bool ComputeAvailable =>
+            SystemInfo.supportsComputeShaders &&
+            SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
+
+        /// <summary>
+        /// The index of a compute shader's kernel, or -1 when there's no shader, compute shaders can't run, or the
+        /// shader lacks the kernel. FindKernel throws in those last two cases, for example in a -nographics run.
+        /// </summary>
+        public static int FindKernelOrInvalid(ComputeShader shader, string name) =>
+            shader && ComputeAvailable && shader.HasKernel(name) ? shader.FindKernel(name) : -1;
+
 #if UNITY_EDITOR
         public static string PackagePath
         {

@@ -102,11 +102,11 @@ namespace Gsplat
             m_CS = cs;
             if (cs)
             {
-                m_kernelInitPayload = cs.FindKernel("InitPayload");
-                m_kernelInitDeviceRadixSort = cs.FindKernel("InitDeviceRadixSort");
-                m_kernelUpsweep = cs.FindKernel("Upsweep");
-                m_kernelScan = cs.FindKernel("Scan");
-                m_kernelDownsweep = cs.FindKernel("Downsweep");
+                m_kernelInitPayload = GsplatUtils.FindKernelOrInvalid(cs, "InitPayload");
+                m_kernelInitDeviceRadixSort = GsplatUtils.FindKernelOrInvalid(cs, "InitDeviceRadixSort");
+                m_kernelUpsweep = GsplatUtils.FindKernelOrInvalid(cs, "Upsweep");
+                m_kernelScan = GsplatUtils.FindKernelOrInvalid(cs, "Scan");
+                m_kernelDownsweep = GsplatUtils.FindKernelOrInvalid(cs, "Downsweep");
             }
 
             m_Valid = m_kernelInitPayload >= 0 &&

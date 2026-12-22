@@ -83,7 +83,7 @@ namespace Gsplat
             GsplatResource resource)
         {
             var cs = GsplatMaterial.InitOrderShader;
-            m_kernelInitOrder = cs.FindKernel("InitOrder");
+            m_kernelInitOrder = GsplatUtils.FindKernelOrInvalid(cs, "InitOrder");
 
             var res = (GsplatResourceUncompressed)resource;
             propertyBlock.SetBuffer(k_positionBuffer, res.PositionBuffer);

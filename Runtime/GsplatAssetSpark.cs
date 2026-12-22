@@ -119,7 +119,7 @@ namespace Gsplat
             GsplatResource resource)
         {
             var cs = GsplatMaterial.InitOrderShader;
-            m_kernelInitOrder = cs.FindKernel("InitOrder");
+            m_kernelInitOrder = GsplatUtils.FindKernelOrInvalid(cs, "InitOrder");
 
             var res = (GsplatResourceSpark)resource;
             propertyBlock.SetBuffer(k_packedSplatsBuffer, res.PackedSplatsBuffer);
